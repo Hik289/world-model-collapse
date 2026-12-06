@@ -1,8 +1,8 @@
+<div align="center">
+
 <h1 align="center">World-Model Collapse</h1>
 
-<p align="center">
-  <strong>World-Model Collapse as a Phase Transition</strong><br>
-</p>
+<h3 align="center">World-Model Collapse as a Phase Transition</h3>
 
 <p align="center">
   <a href="https://arxiv.org/abs/2606.31399"><img src="https://img.shields.io/badge/arXiv-2606.31399-b31b1b.svg" alt="arXiv"></a>
@@ -14,11 +14,25 @@
   A deterministic evaluation suite for studying when long-horizon language agents preserve an internal world model, and when that world model abruptly collapses.
 </p>
 
+<p align="center">
+  <a href="#-overview"><b>Overview</b></a> &nbsp;·&nbsp;
+  <a href="#-highlights"><b>Highlights</b></a> &nbsp;·&nbsp;
+  <a href="#-quick-start"><b>Quick Start</b></a> &nbsp;·&nbsp;
+  <a href="#-experiments"><b>Experiments</b></a> &nbsp;·&nbsp;
+  <a href="#-citation"><b>Citation</b></a>
+</p>
+
+</div>
+
+<div align="center">
+
 ![Phase diagram of LLM agent performance](fig_intuition.webp)
+
+</div>
 
 The figure shows the core intuition behind the experiments: as task stress increases, agent success can move from a stable regime into a narrow transition zone and then fall onto a collapse floor. The scans in this repository test where that boundary appears under different state sizes, dependency densities, horizons, and model settings.
 
-## Overview
+## 📖 Overview
 
 This repository provides the code used to study **world-model collapse** in language-model agents. The central question is whether increasing task stress produces gradual degradation or a sharp phase-transition-like boundary. The experiments vary state cardinality, dependency density, horizon length, branching factor, observation noise, and mutation rate, then measure both final task success and per-step internal-state fidelity.
 
@@ -32,16 +46,16 @@ The codebase is designed around a controlled agent loop:
 
 This makes it possible to distinguish **world-model failure** from ordinary action-selection failure. In the logged traces, collapse can be studied through world-state accuracy, action validity, self-check accuracy, false progress, state staleness, token usage, and episode-level success.
 
-## Highlights
+## ✨ Highlights
 
-- Deterministic StatefulPuzzle planning environment with explicit gold states.
-- LLM-backed and oracle-style agents under a shared interface.
-- Three-call agent loop: updater, planner, and self-diagnosis.
-- Canonical JSONL logging for per-step and per-episode analysis.
-- Cost tracking and bounded-wave dispatch for large experiment sweeps.
-- Scripts for phase-boundary scans, ablations, cross-model checks, and statistical analyses.
+- **Deterministic StatefulPuzzle planning environment** with explicit gold states.
+- **LLM-backed and oracle-style agents** under a shared interface.
+- **Three-call agent loop**: updater, planner, and self-diagnosis.
+- **Canonical JSONL logging** for per-step and per-episode analysis.
+- **Cost tracking and bounded-wave dispatch** for large experiment sweeps.
+- **Scripts for phase-boundary scans**, ablations, cross-model checks, and statistical analyses.
 
-## Codebase
+## 📁 Codebase
 
 ```text
 src/
@@ -64,7 +78,7 @@ analysis/
 
 The environment is **StatefulPuzzle**, registered as `stateful_puzzle` in `src.environments.ENV_REGISTRY`.
 
-## Installation
+## 💻 Installation
 
 ```bash
 git clone git@github.com:Hik289/world-model-collapse.git
@@ -76,7 +90,7 @@ pip install -r requirements.txt
 pip install -e .
 ```
 
-## Model Configuration
+## 🔧 Model Configuration
 
 Most scripts are configured for OpenAI-compatible runs. Set an API key before running the smoke test or experiment scripts:
 
@@ -88,7 +102,7 @@ For Anthropic-compatible or other provider experiments, configure your local cli
 
 Do not commit API keys, proxy credentials, generated logs, or cost trackers.
 
-## Quick Start
+## 🚀 Quick Start
 
 Run the end-to-end smoke test:
 
@@ -104,7 +118,7 @@ experiments/stage5_smoke/stage5_smoke_results.json
 
 Generated artifacts under `data/`, `outputs/`, `results/`, `logs/`, `*.jsonl`, and cost-tracker files are ignored by Git.
 
-## Experiments
+## 🧪 Experiments
 
 Critical-boundary scans:
 
@@ -132,7 +146,7 @@ python experiments/cross_harness/run_exp_C2_gpt4o.py
 
 Some full-grid scripts expect pre-generated seed files such as `stage5_a_task_seeds.json` or `stage5_b_task_seeds.json`. Keep seed files, generated logs, and result JSONs out of commits unless intentionally releasing a frozen artifact.
 
-## Analysis
+## 📈 Analysis
 
 Examples:
 
@@ -151,7 +165,7 @@ python analysis/scripts/tier2e_cluster_bootstrap.py
 
 Most analysis scripts read from `data/raw_logs/` and write JSON or Markdown summaries under `analysis/`.
 
-## Programmatic Use
+## 🐍 Programmatic Use
 
 ```python
 from src.environments import ENV_REGISTRY
@@ -177,13 +191,13 @@ obs = env.reset(
 print(obs.text)
 ```
 
-## Reproducibility Notes
+## 🔁 Reproducibility Notes
 
 StatefulPuzzle is deterministic by construction: randomness flows through seeded per-environment RNG instances, state is canonicalized before hashing, and unordered structures are sorted before logging.
 
 The episode runner logs both per-step and per-episode records. Per-step records include the agent world state, gold world state, action validity, world-state accuracy, self-check correctness, false progress, state staleness, and token usage. Episode records summarize final success, collapse indicators, mean metrics, and aggregate token/cost fields.
 
-## Citation
+## 📝 Citation
 
 ```bibtex
 @article{song2026worldmodelcollapse,
@@ -195,6 +209,6 @@ The episode runner logs both per-step and per-episode records. Per-step records 
 }
 ```
 
-## License
+## 📜 License
 
 This project is released under the MIT License. See [LICENSE](LICENSE).
